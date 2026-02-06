@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Reviewer - Smart Code Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="{{ url_for('static', filename='images/bot-avatar.png') }}" alt="Bot" class="bot-avatar" onerror="this.style.display='none'">
+                <span class="brand-name">AI Code Reviewer</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Reviewer</a>
+                <a href="/about" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">AI Code Reviewer</h1>
+            <p class="subtitle">Smart Code Analysis with AI-Powered Corrections</p>
+            <div class="feature-badges">
+                <span class="badge">🔍 Smart Analysis</span>
+                <span class="badge">🛠️ Auto-Fix</span>
+                <span class="badge">⚡ Instant Results</span>
+            </div>
+        </header>
+
+        <!-- Statistics Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="totalReviews">0</div>
+                <div class="stat-label">Reviews</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="issuesFound">0</div>
+                <div class="stat-label">Issues Fixed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="linesAnalyzed">0</div>
+                <div class="stat-label">Lines Analyzed</div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Code Input Section -->
+            <div class="card card-input">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                        Your Code
+                    </div>
+                    <div class="header-controls">
+                        <select class="language-selector" id="language">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="c">C</option>
+                            <option value="csharp">C#</option>
+                            <option value="go">Go</option>
+                            <option value="rust">Rust</option>
+                            <option value="php">PHP</option>
+                            <option value="ruby">Ruby</option>
+                            <option value="typescript">TypeScript</option>
+                            <option value="react">React/JSX</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="code-editor-wrapper">
+                    <textarea 
+                        id="codeInput" 
+                        class="code-editor" 
+                        placeholder="// Paste your code here for AI-powered review...
+// The AI will analyze:
+// - Syntax errors
+// - Logic bugs
+// - Security vulnerabilities
+// - Performance issues
+// - Best practices
+// And provide corrected code automatically!"></textarea>
+                    <div class="editor-footer">
+                        <div class="code-stats">
+                            <span id="lineCount">Lines: 0</span>
+                            <span id="charCount">Characters: 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="reviewBtn" onclick="reviewCode()">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                        </svg>
+                        Review Code
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearAll()">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                        </svg>
+                        Clear
+                    </button>
+                    <button class="btn btn-secondary" onclick="loadExample()">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"></path>
+                            <polyline points="13 2 13 9 20 9"></polyline>
+                        </svg>
+                        Example
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card card-results">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="12" y1="18" x2="12" y2="12"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                        Review Results
+                    </div>
+                </div>
+                
+                <div id="resultsContainer">
+                    <div class="empty-state">
+                        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                        </svg>
+                        <h3>Ready to Review</h3>
+                        <p>Paste your code and click "Review Code" to get AI-powered analysis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Powered by Claude AI • Made with ❤️ for Developers</p>
+            <div class="footer-links">
+                <a href="/about">About</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/review.js') }}"></script>
+</body>
+</html>

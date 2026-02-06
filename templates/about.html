@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AI Code Reviewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="{{ url_for('static', filename='images/bot-avatar.png') }}" alt="Bot" class="bot-avatar" onerror="this.style.display='none'">
+                <span class="brand-name">AI Code Reviewer</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Reviewer</a>
+                <a href="/about" class="nav-link active">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="about-container">
+            <header class="about-header">
+                <h1 class="main-title">About AI Code Reviewer</h1>
+                <p class="subtitle">Intelligent Code Analysis Powered by Advanced AI</p>
+            </header>
+
+            <div class="about-content">
+                <section class="about-section">
+                    <h2>🚀 What is AI Code Reviewer?</h2>
+                    <p>
+                        AI Code Reviewer is an intelligent code analysis tool that leverages advanced artificial intelligence 
+                        to review your code, identify issues, and provide automatic corrections. Whether you're writing 
+                        Python, JavaScript, Java, or any other supported language, our AI understands your code and helps 
+                        you write better, more secure, and more efficient programs.
+                    </p>
+                </section>
+
+                <section class="about-section">
+                    <h2>✨ Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🔍</div>
+                            <h3>Smart Analysis</h3>
+                            <p>Detects syntax errors, logic bugs, security vulnerabilities, and performance issues</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🛠️</div>
+                            <h3>Auto-Fix</h3>
+                            <p>Automatically generates corrected code with all issues resolved</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📚</div>
+                            <h3>Multi-Language</h3>
+                            <p>Supports 15+ programming languages including Python, JavaScript, Java, C++, and more</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3>Instant Results</h3>
+                            <p>Get comprehensive code reviews in seconds, not hours</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔒</div>
+                            <h3>Security Checks</h3>
+                            <p>Identifies common security vulnerabilities and best practice violations</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>Best Practices</h3>
+                            <p>Recommendations based on industry-standard coding practices</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <h2>🎯 How It Works</h2>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Paste Your Code</h3>
+                                <p>Simply paste your code into the editor and select the programming language</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>AI Analysis</h3>
+                                <p>Our AI analyzes your code for errors, vulnerabilities, and optimization opportunities</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Get Results</h3>
+                                <p>Receive detailed feedback with issue descriptions and corrected code</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>Improve & Learn</h3>
+                                <p>Apply the suggestions and learn from best practices recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <h2>💡 Supported Languages</h2>
+                    <div class="languages-grid">
+                        <span class="language-tag">Python</span>
+                        <span class="language-tag">JavaScript</span>
+                        <span class="language-tag">TypeScript</span>
+                        <span class="language-tag">Java</span>
+                        <span class="language-tag">C++</span>
+                        <span class="language-tag">C</span>
+                        <span class="language-tag">C#</span>
+                        <span class="language-tag">Go</span>
+                        <span class="language-tag">Rust</span>
+                        <span class="language-tag">PHP</span>
+                        <span class="language-tag">Ruby</span>
+                        <span class="language-tag">Swift</span>
+                        <span class="language-tag">Kotlin</span>
+                        <span class="language-tag">React/JSX</span>
+                        <span class="language-tag">HTML</span>
+                        <span class="language-tag">CSS</span>
+                    </div>
+                </section>
+
+                <section class="about-section cta-section">
+                    <h2>Ready to Review Your Code?</h2>
+                    <p>Start improving your code quality today with AI-powered analysis</p>
+                    <a href="/" class="btn btn-primary">Start Reviewing</a>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Powered by Claude AI • Made with ❤️ for Developers</p>
+            <div class="footer-links">
+                <a href="/about">About</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
